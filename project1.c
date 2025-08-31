@@ -1,31 +1,51 @@
 /*Tamim Al Mahi*/
 #include<stdio.h>
+#include<string.h>
 
-void mainfunc(int user1[], int user2[], int input[]);
+struct account
+{
+    int userID;
+    int password;
+    char name;
+};
+
+void mainfunc(struct account user1, struct account user2, struct account user3);
 void userdata(int user, int bill, int promo);
+struct account signup(struct account user1, struct account user2);
+int login(struct account user1, struct account user2, struct account user3);
 
 int main() {
+    
+    struct account user1;
+    struct account user2;
+    struct account user3;
+    
+    user1.userID = 1234;
+    user1.password = 5678;
+    user1.name = 'T';
 
-    int user1[2] = {1234, 5678};/*user1 userID, Password*/
-    int user2[2] = {2345, 6789};/*User2 userID, Password*/
-    char forget[2] = {'T', 'R'};
-    char name;
+    user2.userID = 2345;
+    user2.password = 6789;
+    user2.name = 'R';
+
     int input[2], id;
+    char name;
 
-    printf("Welcome to the User Login System!\n");
-    printf("Enter 1 to Log in, 2 to Forget Password: ");
+    printf("*****Welcome to the User Login System!*****\n");
+    printf("Enter 1 to Log in, 2 to Forget Password, 3 to Sign-Up: ");
     int choice;
     scanf("%d", &choice);
     printf("\n");
 
     if (choice == 1) {
 
-    mainfunc(user1, user2, input);
+    printf("\n\n");
+    mainfunc(user1, user2, user3);
 
     } else if (choice == 2) {
 
-        printf("Forgot Password!\n");
-        printf("\n");
+        printf("\n\n");
+        printf("*****Forgot Password!*****\n");
 
         printf("Enter your UserID: ");
         scanf("%d", &id);
@@ -33,90 +53,200 @@ int main() {
         printf("Enter 1st letter of your name: ");
         scanf(" %c", &name);
 
-        if (id == user1[0] && name == forget[0])
+        if (id == user1.userID && name == user1.name)
         {
-            printf("Your Password is: %d\n", user1[1]);
-        } else if (id == user2[0] && name == forget[1])
+
+            printf("Your Password is: %d\n", user1.password);
+        
+        } else if (id == user2.userID && name == user2.name)
         {
-            printf("Your Password is: %d\n", user2[1]);
+
+            printf("Your Password is: %d\n", user2.password);
+        
         } else {
+            
             printf("Invalid User!");
+        
         }
 
-        printf("\n");
-        printf("*Log In Page*\n");
-        
-        mainfunc(user1, user2, input);
+        printf("\n\n");
+        mainfunc(user1, user2, user3);
 
+    } else if (choice == 3)
+    {
+
+        user3 = signup(user1, user2);
+        printf("\n");
+        mainfunc(user1, user2, user3);
+    
     }
+    
 
 return 0;
 }
 
 void userdata(int user, int bill, int promo) {
+
     int disPromo, disUser;
+    
     if (promo == 1122)
     {
-        disPromo = bill * 0.2; /*20% discount*/
-    } else {
-        disPromo = 0; /*No discount*/
-    }
 
+        disPromo = bill * 0.2; /*20% discount*/
+
+    } else {
+        
+        disPromo = 0; /*No discount*/
+    
+    } 
+    
     if (user == 1)
     {
+        
+        printf("\n\n");
+        printf("User name: Tamim\n");
+        printf("User level - 1\n");
         disUser = bill * 0.0; /*0% discount*/
-    } else if (user == 2) {
-        disUser = bill * 0.15; /*15% discount*/
-    }
 
+    } else if (user == 2) {
+        
+        printf("\n\n");
+        printf("User name: Rohan\n");
+        printf("User level - 3\n");
+        disUser = bill * 0.15; /*15% discount*/
+    
+    } else if (user == 3)
+    {
+
+        printf("\n\n");
+        printf("Congratulations 10%% discount for new user!!");
+        disUser = bill * 0.1; /*10% discount for new user*/
+    
+    }
+    
     int totalDiscount = disPromo + disUser;
     int finalBill = bill - totalDiscount;
 
     printf("\n");
     printf("Final bill after discounts: %d\n", finalBill);
     printf("Total discount applied: %d\n", totalDiscount);
+
 }
 
-void mainfunc(int user1[], int user2[], int input[]){
+void mainfunc(struct account user1, struct account user2, struct account user3){
 
-    int user, bill, promo;
+    int bill, promo;
+
+    int user = login(user1, user2, user3);
+
+    printf("\n");
+    printf("Enter bill: ");
+    scanf("%d", &bill);
+
+    printf("\n");
+    printf("Enter promo: ");
+    scanf("%d", &promo);
+
+    userdata(user, bill, promo);
+
+}
+
+struct account signup(struct account user1, struct account user2) {
+    
+    struct account user3;
+    int repass;
+
+    printf("\n\n");
+    printf("*****Sign-Up*****\n");
+    printf("Enter userID(4 int numbers): ");
+    scanf("%d", &user3.userID);
+    
+    if (user3.userID == user1.userID || user3.userID == user2.userID)
+    {
+
+        printf("This userID is already been taken!!!\n");
+        printf("Please use another userID\n");
+        signup(user1, user2);
+    
+    } else 
+    {
+    
+        printf("\n");
+        printf("Enter password(4 int numbers): ");
+        scanf("%d", &user3.password);
+
+        printf("\n");
+        printf("Re-enter password): ");
+        scanf("%d", &repass);
+
+        printf("\n");
+        printf("Enter 1st letter of your name: ");
+        getchar();
+        scanf("%c", &user3.name);
+    
+    
+       if (user3.password == repass)
+       {
+            printf("\n");
+            printf("***Account Creation Successful***\n");
+            printf("%d  %d\n", user3.userID, user3.password);
+    
+            return user3;
+
+       } else
+       {
+            printf("\n");
+            printf("***Account Creation Failed***\n");
+            printf("Don't Worry!\n");
+            printf("Let's Create this again!!\n");
+            printf("%d  %d", user3.password, repass);
+
+            signup(user1, user2);
+
+        }
+    }
+    
+}
+
+int login(struct account user1, struct account user2, struct account user3) {
+
+    int input[2];
+    int user;
+
+    printf("\n\n");
+    printf("*****Log In*****\n");
+
+    printf("\n");
     printf("Enter your UserID: ");
     scanf("%d", &input[0]);
     printf("Enter your Password: ");
     scanf("%d", &input[1]);
+    
+    if (input[0] == user1.userID && input[1] == user1.password)
+    {
 
-        if (input[0] == user1[0] && input[1] == user1[1]) {
+        printf("***Log-in Successful!***\n");
+        user = 1;
+    
+    } else if (input[0] == user2.userID && input[1] == user2.password)
+    {
+        
+        printf("***Log-in Successful!***\n");
+        user = 2;
+    
+    } else if (input[0] == user3.userID && input[1] == user3.password)
+    {
+        
+        printf("***Log-in Successful!***\n");
+        user = 3;
+    
+    } else 
+    {
+        
+        printf("***Log-in Failed!***\n");
+    
+    }
 
-            user = 1;
-            printf("Customer name: Tamim!\n");
-            printf("Customer level - 1.\n");/*Customer Level 1 = 0% discount extra, 2 = 10% extra, 3 = 15% exta*/
-            printf("\n");
+    return user;
 
-            printf("Enter your bill amount: ");
-            scanf("%d", &bill);
-
-            printf("Enter your promo code: ");/*Use Promo Code 1122 to get extra 20% discount*/
-            scanf("%d", &promo);
-
-            userdata(user, bill, promo);
-
-        } else if (input[0] == user2[0] && input[1] == user2[1]) {
-
-            user = 2;
-            printf("Customer name: Rohan!\n");
-            printf("Customer level - 3.\n");
-            printf("\n");
-
-            printf("Enter your bill amount: ");
-            scanf("%d", &bill);
-
-            printf("Enter your promo code: ");/*Use Promo code if There is no promo enter '0'*/
-            scanf("%d", &promo);
-
-            userdata(user, bill, promo);
-
-        } else
-        {
-            printf("Login failed!\n");
-        }
 }
