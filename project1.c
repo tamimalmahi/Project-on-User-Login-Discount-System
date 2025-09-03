@@ -13,6 +13,8 @@ void mainfunc(struct account user1, struct account user2, struct account user3);
 void userdata(int user, int bill, int promo);
 struct account signup(struct account user1, struct account user2);
 int login(struct account user1, struct account user2, struct account user3);
+int encrypt(int temp);
+int decrypt(int temp);
 
 int main() {
     
@@ -21,11 +23,11 @@ int main() {
     struct account user3;
     
     user1.userID = 1234;
-    user1.password = 5678;
+    user1.password = encrypt(5678);
     user1.name = 'T';
 
     user2.userID = 2345;
-    user2.password = 6789;
+    user2.password = encrypt(6789);
     user2.name = 'R';
 
     int input[2], id;
@@ -61,7 +63,7 @@ int main() {
         } else if (id == user2.userID && name == user2.name)
         {
 
-            printf("Your Password is: %d\n", user2.password);
+            printf("Your Password is: %d\n", decrypt(user2.password));
         
         } else {
             
@@ -176,7 +178,7 @@ struct account signup(struct account user1, struct account user2) {
         scanf("%d", &user3.password);
 
         printf("\n");
-        printf("Re-enter password): ");
+        printf("Re-enter password: ");
         scanf("%d", &repass);
 
         printf("\n");
@@ -191,6 +193,7 @@ struct account signup(struct account user1, struct account user2) {
             printf("***Account Creation Successful***\n");
             printf("%d  %d\n", user3.userID, user3.password);
     
+            user3.password = encrypt(user3.password);
             return user3;
 
        } else
@@ -204,6 +207,7 @@ struct account signup(struct account user1, struct account user2) {
             signup(user1, user2);
 
         }
+
     }
     
 }
@@ -221,6 +225,8 @@ int login(struct account user1, struct account user2, struct account user3) {
     scanf("%d", &input[0]);
     printf("Enter your Password: ");
     scanf("%d", &input[1]);
+
+    input[1] = encrypt(input[1]);
     
     if (input[0] == user1.userID && input[1] == user1.password)
     {
@@ -249,4 +255,14 @@ int login(struct account user1, struct account user2, struct account user3) {
 
     return user;
 
+}
+
+int encrypt(int temp) {
+    int pass = temp + 9098;
+    return pass;
+}
+
+int decrypt(int temp) {
+    int pass = temp - 9098;
+    return pass;
 }
